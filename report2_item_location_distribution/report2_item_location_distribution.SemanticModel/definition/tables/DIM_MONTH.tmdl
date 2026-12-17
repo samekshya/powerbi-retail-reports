@@ -1,0 +1,117 @@
+table DIM_MONTH
+	lineageTag: cea71ddb-575a-48c5-80f2-470b85b6d736
+
+	column MONTH_KY
+		dataType: double
+		lineageTag: afab233f-5efb-432e-9ee3-8ebe969e5f8e
+		summarizeBy: none
+		sourceColumn: MONTH_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_ID
+		dataType: double
+		lineageTag: 7b79c57a-33b6-4b46-a207-45a9ca671702
+		summarizeBy: count
+		sourceColumn: MONTH_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_NUM
+		dataType: double
+		lineageTag: 4b734acf-6e1d-4642-bf62-cac78b32723d
+		summarizeBy: sum
+		sourceColumn: MONTH_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_NM
+		dataType: string
+		lineageTag: 97805c6e-eedd-4376-9670-08ba699b814b
+		summarizeBy: none
+		sourceColumn: MONTH_NM
+		sortByColumn: MONTH_NUM
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEKS_IN_MONTH_NUM
+		dataType: double
+		lineageTag: df7fab4e-f5d3-4fda-94d2-3dacb40b419e
+		summarizeBy: sum
+		sourceColumn: WEEKS_IN_MONTH_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 103781d7-62f8-4457-9066-01305b3c7c6f
+		summarizeBy: none
+		sourceColumn: MONTH_START_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MONTH_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8280926b-a98b-4027-9578-18911a982ba3
+		summarizeBy: none
+		sourceColumn: MONTH_END_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_KY
+		dataType: double
+		lineageTag: a0a80509-08a1-429f-b9fa-3d1126b75da8
+		summarizeBy: none
+		sourceColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f9798d0-21c2-45c1-828e-ef27f2cd9ef9
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5d1a7e63-0357-4d04-a2f2-3930d1fa9c87
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_MONTH = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_MONTH_Table = RETAIL_DW_Schema{[Name="DIM_MONTH",Kind="Table"]}[Data]
+				in
+				    DIM_MONTH_Table
+
+	annotation PBI_ResultType = Table
+

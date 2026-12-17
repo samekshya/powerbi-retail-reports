@@ -1,0 +1,225 @@
+table DIM_DAY
+	lineageTag: 36b77834-958c-48f0-b6dc-bd5d9d0d5281
+	dataCategory: Time
+
+	column DAY_KY
+		dataType: double
+		lineageTag: 8b296392-873f-4af6-8c8e-3793136705c2
+		summarizeBy: none
+		sourceColumn: DAY_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_ID
+		dataType: double
+		lineageTag: 6268e43a-6b1b-4229-9108-4944ec6f1bee
+		summarizeBy: count
+		sourceColumn: DAY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FULL_DT
+		dataType: dateTime
+		isKey
+		formatString: dd mmm
+		lineageTag: bf2ad033-0fb1-487a-b6f1-eedbca62f666
+		summarizeBy: none
+		sourceColumn: FULL_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DAY_NUM
+		dataType: double
+		lineageTag: c43ce256-8976-42b2-880f-fa323d3361f1
+		summarizeBy: sum
+		sourceColumn: DAY_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HOLIDAY_NM
+		dataType: string
+		lineageTag: 7cff8c3c-1d22-4af0-a273-8d96b766dafd
+		summarizeBy: none
+		sourceColumn: HOLIDAY_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_KY
+		dataType: double
+		lineageTag: b7570a94-a2d5-4b5e-a383-30521fb0dc5f
+		summarizeBy: none
+		sourceColumn: WEEK_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_KY
+		dataType: double
+		lineageTag: 0e45e85e-1b07-470c-9082-279bfeefc022
+		summarizeBy: none
+		sourceColumn: MONTH_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 01ad5b0b-ed4b-4db7-af1d-abaa0ba3d32b
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4b1c6c61-499e-4acd-b1ca-f14ffadf50dd
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cal Year' = YEAR ( DIM_DAY[FULL_DT] )
+		formatString: 0
+		displayFolder: Calendar - Quarter
+		lineageTag: 78fd4f5e-1b7c-43f5-bc61-b2ffdefab9c2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Cal Qtr Num' = QUARTER ( DIM_DAY[FULL_DT] )
+		formatString: 0
+		displayFolder: Calendar - Quarter
+		lineageTag: c172c421-a99f-408d-979e-a86a4323554e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Label' = DIM_DAY[Cal Year] & " Q" & DIM_DAY[Cal Qtr Num]
+		displayFolder: Calendar - Quarter
+		lineageTag: 21ce480c-17d4-49bd-9e13-06ed1f418eef
+		summarizeBy: none
+		sortByColumn: 'Quarter Index'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Index' = DIM_DAY[Cal Year] * 4 + DIM_DAY[Cal Qtr Num]
+		formatString: 0
+		displayFolder: Calendar - Quarter
+		lineageTag: c692d2fc-be9c-45fa-98bb-99cefafd437d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Start' = DATE ( DIM_DAY[Cal Year], DIM_DAY[Cal Qtr Num] * 3 - 2, 1 )
+		formatString: dd mmm yyyy
+		displayFolder: Calendar - Quarter
+		lineageTag: ac6f914a-6e14-4996-a821-9411a91e13a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter End' = EOMONTH ( DATE ( DIM_DAY[Cal Year], DIM_DAY[Cal Qtr Num] * 3, 1 ), 0 )
+		formatString: dd mmm yyyy
+		displayFolder: Calendar - Quarter
+		lineageTag: b23c3db1-9231-476b-bf8b-32e6223e222c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Label' = FORMAT ( DIM_DAY[FULL_DT], "mmm yyyy" )
+		displayFolder: Calendar - Month
+		lineageTag: 1015d6fd-01fe-4ad0-ae63-a29a5c9095d0
+		summarizeBy: none
+		sortByColumn: 'Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort' = DIM_DAY[Cal Year] * 100 + MONTH ( DIM_DAY[FULL_DT] )
+		formatString: 0
+		displayFolder: Calendar - Month
+		lineageTag: cf56e8c6-9b4a-473f-a71e-94cf82abd84c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'ISO Weekday' = WEEKDAY ( DIM_DAY[FULL_DT], 2 )
+		formatString: 0
+		displayFolder: Calendar - ISO Week
+		lineageTag: 5a85bcfe-3b1c-4cfa-af0c-ef41ef5e2694
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'ISO Week' = WEEKNUM ( DIM_DAY[FULL_DT], 21 )
+		formatString: 0
+		displayFolder: Calendar - ISO Week
+		lineageTag: 23e5c3af-7d14-4517-95b5-ce36c1899f3c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'ISO Year' = YEAR ( DIM_DAY[FULL_DT] + 4 - DIM_DAY[ISO Weekday] )
+		formatString: 0
+		displayFolder: Calendar - ISO Week
+		lineageTag: 31ee7296-7b9f-4047-8df9-c9dfd816a2c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Week Label' = "W" & FORMAT ( DIM_DAY[ISO Week], "00" )
+		displayFolder: Calendar - ISO Week
+		lineageTag: c31dc24e-7bd5-4986-b030-b02322af60db
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PY Date' =
+			
+			LOOKUPVALUE (
+			    DIM_DAY[FULL_DT],
+			    DIM_DAY[ISO Year],    DIM_DAY[ISO Year] - 1,
+			    DIM_DAY[ISO Week],    DIM_DAY[ISO Week],
+			    DIM_DAY[ISO Weekday], DIM_DAY[ISO Weekday]
+			)
+		formatString: Long Date
+		lineageTag: 0b5e8c92-fd32-4c20-8e44-6e37a102b98a
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day of Quarter' = INT ( DIM_DAY[FULL_DT] - DIM_DAY[Quarter Start] ) + 1
+		dataType: int64
+		formatString: 0
+		displayFolder: Calendar - Quarter
+		lineageTag: 6ba32473-b6df-4be1-9d42-5193785e000a
+		summarizeBy: none
+
+	partition DIM_DAY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_DAY_Table = RETAIL_DW_Schema{[Name="DIM_DAY",Kind="Table"]}[Data]
+				in
+				    DIM_DAY_Table
+
+	annotation PBI_ResultType = Table
+

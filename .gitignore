@@ -1,0 +1,19 @@
+﻿# Power BI local data cache and machine settings (big + contains data)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/
+*.abf
+*.pbix
+
+# Data files (raw/history data must not be published)
+*.gz
+*.csv
+*.psv
+!**/docs/*.csv
+
+# Tools / editor / python
+.mcp.json
+.claude/
+.vscode/
+__pycache__/
+*.pyc

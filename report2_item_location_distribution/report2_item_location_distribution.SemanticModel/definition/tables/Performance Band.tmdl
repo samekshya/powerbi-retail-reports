@@ -1,0 +1,23 @@
+table 'Performance Band'
+	lineageTag: e7cb441a-46f1-4e83-82a9-b42ac9a99a0d
+
+	column Band
+		lineageTag: a2e859d7-eacc-4344-b610-56f46e75dac2
+		isNameInferred
+		sourceColumn: [Band]
+
+	column 'Band Label'
+		lineageTag: 514e9165-61de-417b-8e4c-c6e2051a1db6
+		isNameInferred
+		sourceColumn: [Band Label]
+		sortByColumn: 'Band Sort'
+
+	column 'Band Sort'
+		lineageTag: a4957fd4-a81f-43a3-a409-ed36cc19b404
+		isNameInferred
+		sourceColumn: [Band Sort]
+
+	partition 'Performance Band' = calculated
+		mode: import
+		source = DATATABLE ( "Band", STRING, "Band Label", STRING, "Band Sort", INTEGER, { { "A", "Band A", 1 }, { "B", "Band B", 2 }, { "C", "Band C", 3 }, { "D", "Band D", 4 } } )
+

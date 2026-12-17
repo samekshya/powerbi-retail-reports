@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "northline_retail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d74ce1a0-7f29-4026-b1a5-5af66c4ed1d8"
+  }
+}

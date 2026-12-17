@@ -1,0 +1,80 @@
+table DIM_REGN
+	lineageTag: 24ed2cd4-4078-4e36-bb2e-a991e0a83a45
+
+	column REGN_KY
+		dataType: double
+		lineageTag: d9ef205d-c2c6-4e1a-827f-0dc5a6b1c9b1
+		summarizeBy: none
+		sourceColumn: REGN_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REGN_ID
+		dataType: double
+		lineageTag: fa189fc5-584a-4da1-8511-7319cef1cef8
+		summarizeBy: count
+		sourceColumn: REGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REGN_NM
+		dataType: string
+		lineageTag: 1f8dc425-108b-49ab-8d25-aaa221aac095
+		summarizeBy: none
+		sourceColumn: REGN_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column COUNTRY_NM
+		dataType: string
+		lineageTag: 428645b9-b95c-47e8-ab31-73187233d34e
+		summarizeBy: none
+		sourceColumn: COUNTRY_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA_KY
+		dataType: double
+		lineageTag: 649d6e3d-eb0a-4c6e-a273-88881405e577
+		summarizeBy: none
+		sourceColumn: AREA_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ed197585-1522-40e6-a5c9-9b85a4015949
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6866ac33-4a6e-4d10-88d7-48d52a2f5914
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_REGN = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_REGN_Table = RETAIL_DW_Schema{[Name="DIM_REGN",Kind="Table"]}[Data]
+				in
+				    DIM_REGN_Table
+
+	annotation PBI_ResultType = Table
+

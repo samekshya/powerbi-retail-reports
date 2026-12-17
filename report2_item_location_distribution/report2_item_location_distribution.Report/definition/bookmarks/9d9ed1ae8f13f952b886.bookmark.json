@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Graphical view",
+  "name": "9d9ed1ae8f13f952b886",
+  "options": {
+    "targetVisualNames": [
+      "77e3d40e8832ae26f182",
+      "e2e45cc5e2e54080adc5",
+      "8e704ed9a0d9b2fa12fc"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "9db321406b74b9f4b240",
+    "sections": {
+      "9db321406b74b9f4b240": {
+        "visualContainers": {
+          "77e3d40e8832ae26f182": {
+            "singleVisual": {}
+          },
+          "e2e45cc5e2e54080adc5": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "8e704ed9a0d9b2fa12fc": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

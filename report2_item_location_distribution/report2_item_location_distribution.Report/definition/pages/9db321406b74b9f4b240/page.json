@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9db321406b74b9f4b240",
+  "displayName": "Quarterly Distribution Report",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F7F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ea29bdd20bcdf000d035",
+      "target": "e9e9547cc489874048df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ea29bdd20bcdf000d035",
+      "target": "b4674949522e741766b8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ea29bdd20bcdf000d035",
+      "target": "fc8bea8328f58be5c27d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e9e9547cc489874048df",
+      "target": "ea29bdd20bcdf000d035",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e9e9547cc489874048df",
+      "target": "b4674949522e741766b8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e9e9547cc489874048df",
+      "target": "fc8bea8328f58be5c27d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4674949522e741766b8",
+      "target": "ea29bdd20bcdf000d035",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4674949522e741766b8",
+      "target": "e9e9547cc489874048df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b4674949522e741766b8",
+      "target": "fc8bea8328f58be5c27d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fc8bea8328f58be5c27d",
+      "target": "ea29bdd20bcdf000d035",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fc8bea8328f58be5c27d",
+      "target": "e9e9547cc489874048df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fc8bea8328f58be5c27d",
+      "target": "b4674949522e741766b8",
+      "type": "NoFilter"
+    }
+  ]
+}

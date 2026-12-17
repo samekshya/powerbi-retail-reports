@@ -1,0 +1,72 @@
+table DIM_DISTRICT
+	lineageTag: e2bb34be-73b9-4f29-86dc-321ab85c9c9a
+
+	column DISTRICT_KY
+		dataType: double
+		lineageTag: 2a11d1aa-f830-4617-b839-bb1a5d9547eb
+		summarizeBy: none
+		sourceColumn: DISTRICT_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISTRICT_ID
+		dataType: double
+		lineageTag: 645fb409-b0c8-4d09-8396-29ad469f4435
+		summarizeBy: count
+		sourceColumn: DISTRICT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISTRICT_NM
+		dataType: string
+		lineageTag: 1c65443f-5893-4017-8aa8-65a8dcda49de
+		summarizeBy: none
+		sourceColumn: DISTRICT_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGN_KY
+		dataType: double
+		lineageTag: 33bbe38d-c41a-42a1-bc2d-0360cad7610d
+		summarizeBy: none
+		sourceColumn: REGN_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: db03f920-911e-44c6-bb18-3c0c84f6b5ec
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dbcb0da8-4a65-404f-86c1-4103b8cebb6e
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_DISTRICT = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_DISTRICT_Table = RETAIL_DW_Schema{[Name="DIM_DISTRICT",Kind="Table"]}[Data]
+				in
+				    DIM_DISTRICT_Table
+
+	annotation PBI_ResultType = Table
+

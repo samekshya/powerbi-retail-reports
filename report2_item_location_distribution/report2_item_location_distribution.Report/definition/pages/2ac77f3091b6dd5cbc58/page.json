@@ -1,0 +1,413 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2ac77f3091b6dd5cbc58",
+  "displayName": "Item Sales Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtera0b7043fb3f17c865eb009a2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter55f48bbee4422bf47b365d79",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Class"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter11740828e4b61b7b2ff5cc22",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Subclass"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "ITEM_ATTR",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "i"
+                          }
+                        },
+                        "Property": "Subclass"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Tees'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter4bf08f185ff5d9be872f2e20",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Item"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "ITEM_ATTR",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "i"
+                          }
+                        },
+                        "Property": "Item"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Harbor & Co Trail Tee Red Sz XS'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filterbd32b0073914cf9322eb35ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Size"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filteradd1c4282a2d79932fa9979b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Colour"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter0d63167c214c8c3f52c82e89",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_REGN"
+              }
+            },
+            "Property": "REGN_NM"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filterbb2e5c34c3d5d00d6c7d6d80",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_DISTRICT"
+              }
+            },
+            "Property": "DISTRICT_NM"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter58007d133e3989854b03fe33",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_LOCN"
+              }
+            },
+            "Property": "LOCN_TYPE_CD"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "Filter57b5e6df717a3a2cdee7e4d5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Performance Band"
+              }
+            },
+            "Property": "Band Label"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filtera0b7043fb3f17c865eb009a2",
+        "boundFilter": "Filtera0b7043fb3f17c865eb009a2",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Department"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter55f48bbee4422bf47b365d79",
+        "boundFilter": "Filter55f48bbee4422bf47b365d79",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Class"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter11740828e4b61b7b2ff5cc22",
+        "boundFilter": "Filter11740828e4b61b7b2ff5cc22",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Subclass"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter4bf08f185ff5d9be872f2e20",
+        "boundFilter": "Filter4bf08f185ff5d9be872f2e20",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Item"
+          }
+        }
+      },
+      {
+        "name": "Param_Filterbd32b0073914cf9322eb35ba",
+        "boundFilter": "Filterbd32b0073914cf9322eb35ba",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Size"
+          }
+        }
+      },
+      {
+        "name": "Param_Filteradd1c4282a2d79932fa9979b",
+        "boundFilter": "Filteradd1c4282a2d79932fa9979b",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ITEM_ATTR"
+              }
+            },
+            "Property": "Colour"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter0d63167c214c8c3f52c82e89",
+        "boundFilter": "Filter0d63167c214c8c3f52c82e89",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_REGN"
+              }
+            },
+            "Property": "REGN_NM"
+          }
+        }
+      },
+      {
+        "name": "Param_Filterbb2e5c34c3d5d00d6c7d6d80",
+        "boundFilter": "Filterbb2e5c34c3d5d00d6c7d6d80",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_DISTRICT"
+              }
+            },
+            "Property": "DISTRICT_NM"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter58007d133e3989854b03fe33",
+        "boundFilter": "Filter58007d133e3989854b03fe33",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_LOCN"
+              }
+            },
+            "Property": "LOCN_TYPE_CD"
+          }
+        }
+      },
+      {
+        "name": "Param_Filter57b5e6df717a3a2cdee7e4d5",
+        "boundFilter": "Filter57b5e6df717a3a2cdee7e4d5",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Performance Band"
+              }
+            },
+            "Property": "Band Label"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F7F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode"
+}

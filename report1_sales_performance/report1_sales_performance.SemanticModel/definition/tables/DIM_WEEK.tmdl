@@ -1,0 +1,96 @@
+table DIM_WEEK
+	lineageTag: 38e009f7-c884-4d17-882b-cc796c0eaf6b
+
+	column WEEK_KY
+		dataType: double
+		lineageTag: 4004a02f-4a63-4aac-8309-6a2466b8e566
+		summarizeBy: none
+		sourceColumn: WEEK_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_ID
+		dataType: double
+		lineageTag: d1273a2d-4f1c-4fed-8849-5f0c3236d341
+		summarizeBy: count
+		sourceColumn: WEEK_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_NUM
+		dataType: double
+		lineageTag: 16a04db2-ee41-452c-a75e-bf0651c1a72e
+		summarizeBy: sum
+		sourceColumn: WEEK_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WEEK_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f3178f9b-ee8a-4cd6-aafa-f72a16187411
+		summarizeBy: none
+		sourceColumn: WEEK_START_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WEEK_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4e9fc50f-a40e-412d-a4bb-2e8768f0f345
+		summarizeBy: none
+		sourceColumn: WEEK_END_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_KY
+		dataType: double
+		lineageTag: 28f9858d-bc25-4097-80bd-9975568a26e2
+		summarizeBy: sum
+		sourceColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d5692640-0d6e-4ec1-8350-82361f25caab
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 13f44e0b-cd23-4a2c-b703-d4abf900b11e
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_WEEK = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_WEEK_Table = RETAIL_DW_Schema{[Name="DIM_WEEK",Kind="Table"]}[Data]
+				in
+				    DIM_WEEK_Table
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "report2_item_location_distribution"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3b3661c4-5d29-438c-a62e-05d7c6a51842"
+  }
+}

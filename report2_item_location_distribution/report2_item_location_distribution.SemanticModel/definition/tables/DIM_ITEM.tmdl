@@ -1,0 +1,111 @@
+table DIM_ITEM
+	lineageTag: ea9f7847-210b-4f69-92e6-ee6aa64a8fac
+
+	column ITEM_KY
+		dataType: double
+		lineageTag: e5d76dd3-e010-478d-87ba-d05f31287652
+		summarizeBy: none
+		sourceColumn: ITEM_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_ID
+		dataType: double
+		lineageTag: 2fe726a6-3613-4f20-a00e-be4e7e40b528
+		summarizeBy: count
+		sourceColumn: ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_NM
+		dataType: string
+		lineageTag: 3ab4103e-7e07-434e-ada4-de28444190c0
+		summarizeBy: none
+		sourceColumn: ITEM_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRAND_NM
+		dataType: string
+		lineageTag: 0e361278-beec-4ed4-9997-02a3b007ada3
+		summarizeBy: none
+		sourceColumn: BRAND_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUBCATG_KY
+		dataType: double
+		lineageTag: 939f5cd4-6ef4-478b-a742-d12180b0d1ab
+		summarizeBy: none
+		sourceColumn: SUBCATG_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9edd62a2-56de-4e5c-835a-79ccf7a7b646
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column EFF_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 64693bc4-7033-4d32-bbd9-9c360c52994a
+		summarizeBy: none
+		sourceColumn: EFF_START_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 27504f74-1f25-4924-8925-ec2fc980340c
+		summarizeBy: none
+		sourceColumn: EFF_END_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b45cbc54-1d82-4ac6-89c3-172948addf13
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3b0c0a68-7e69-491f-8406-4a39f3558bce
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_ITEM = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_ITEM_Table = RETAIL_DW_Schema{[Name="DIM_ITEM",Kind="Table"]}[Data]
+				in
+				    DIM_ITEM_Table
+
+	annotation PBI_ResultType = Table
+

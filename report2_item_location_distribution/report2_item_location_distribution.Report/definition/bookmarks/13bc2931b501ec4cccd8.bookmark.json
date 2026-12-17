@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Tabular view",
+  "name": "13bc2931b501ec4cccd8",
+  "options": {
+    "targetVisualNames": [
+      "77e3d40e8832ae26f182",
+      "e2e45cc5e2e54080adc5",
+      "8e704ed9a0d9b2fa12fc"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "9db321406b74b9f4b240",
+    "sections": {
+      "9db321406b74b9f4b240": {
+        "visualContainers": {
+          "77e3d40e8832ae26f182": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e2e45cc5e2e54080adc5": {
+            "singleVisual": {}
+          },
+          "8e704ed9a0d9b2fa12fc": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+table 'Quarter Axis'
+	lineageTag: 213bfd6f-fd93-4b6f-8330-a455cb09102c
+
+	column 'Quarter Label'
+		lineageTag: d40a7053-a5ae-4fc3-8c7a-aaed0ef6b529
+		isNameInferred
+		sourceColumn: [Quarter Label]
+		sortByColumn: 'Quarter Index'
+
+	column 'Quarter Index'
+		lineageTag: 4a87f2d6-7025-48a7-b570-e6373a65d507
+		isNameInferred
+		sourceColumn: [Quarter Index]
+
+	partition 'Quarter Axis' = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( DIM_DAY, "Quarter Label", DIM_DAY[Quarter Label], "Quarter Index", DIM_DAY[Quarter Index] ) )
+

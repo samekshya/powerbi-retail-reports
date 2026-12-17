@@ -1,0 +1,18 @@
+table 'Display Mode'
+	lineageTag: bcb19e5a-ab2b-4561-9399-5d05d141cbe5
+
+	column Mode
+		lineageTag: 065a37e3-5454-4c61-83d2-d0ed4edb516b
+		isNameInferred
+		sourceColumn: [Mode]
+		sortByColumn: 'Mode Sort'
+
+	column 'Mode Sort'
+		lineageTag: ff3bf5e5-fdbb-43e6-b3e5-0295828f237e
+		isNameInferred
+		sourceColumn: [Mode Sort]
+
+	partition 'Display Mode' = calculated
+		mode: import
+		source = DATATABLE ( "Mode", STRING, "Mode Sort", INTEGER, { { "Count", 1 }, { "%", 2 } } )
+

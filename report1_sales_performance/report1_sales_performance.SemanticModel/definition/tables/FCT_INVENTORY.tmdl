@@ -1,0 +1,114 @@
+table FCT_INVENTORY
+	lineageTag: 85bff173-bf81-44f4-ba30-dd1c14b86fb0
+
+	column INV_KY
+		dataType: double
+		lineageTag: 333b51bc-5e30-4b97-8edf-95bf338ce8da
+		summarizeBy: sum
+		sourceColumn: INV_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_KY
+		dataType: double
+		lineageTag: 4f384cf6-6190-45c6-8db1-381411518096
+		summarizeBy: none
+		sourceColumn: ITEM_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCN_KY
+		dataType: double
+		lineageTag: 9be687f9-08bc-48fd-8222-1fcc7e6d1e10
+		summarizeBy: none
+		sourceColumn: LOCN_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EFF_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c65798b9-457b-4b57-b92d-5f004e55a864
+		summarizeBy: none
+		sourceColumn: EFF_START_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b1ea9f6f-796b-4458-a36f-f91d05be64bc
+		summarizeBy: none
+		sourceColumn: EFF_END_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ONHAND_QTY
+		dataType: double
+		lineageTag: 6c6c2bf2-ba48-4589-b27f-3ded4cfa9b78
+		summarizeBy: sum
+		sourceColumn: ONHAND_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INV_VALUE_AMT
+		dataType: double
+		lineageTag: 887c1313-415b-4c33-9553-8568271f27f9
+		summarizeBy: sum
+		sourceColumn: INV_VALUE_AMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENCY_CD
+		dataType: string
+		lineageTag: 51a92d9d-e0db-4d64-9ec3-7a266bf118d7
+		summarizeBy: none
+		sourceColumn: CURRENCY_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9bb58365-fe1f-4d28-9ba8-dd325051b4cb
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8550b35f-9b61-44b1-bf29-e14bc0970e88
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FCT_INVENTORY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    FCT_INVENTORY_Table = RETAIL_DW_Schema{[Name="FCT_INVENTORY",Kind="Table"]}[Data]
+				in
+				    FCT_INVENTORY_Table
+
+	annotation PBI_ResultType = Table
+

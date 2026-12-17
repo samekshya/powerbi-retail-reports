@@ -1,0 +1,74 @@
+table ITEM_ATTR
+	lineageTag: 54103727-4164-4dfd-a174-7500154d968b
+
+	column ITEM_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ced941b-d18d-47c7-a50e-d050ec0a8332
+		summarizeBy: none
+		sourceColumn: ITEM_ID
+
+	column Item
+		dataType: string
+		lineageTag: 984d928c-fac1-4a95-b5b8-b76efdcf5019
+		sourceColumn: ITEM_DESC
+
+	column Department
+		dataType: string
+		lineageTag: d3c48552-567e-4881-82e2-62143dd3a704
+		sourceColumn: DEPARTMENT
+
+	column Class
+		dataType: string
+		lineageTag: 360321e8-f7de-461a-87ec-b5ceaf282413
+		sourceColumn: CLASS
+
+	column Subclass
+		dataType: string
+		lineageTag: da08170d-b031-493c-9099-9d23ecfdb0eb
+		sourceColumn: SUBCLASS
+
+	column Size
+		dataType: string
+		lineageTag: 08aa1000-3e09-4cec-bb69-f75702c15050
+		sourceColumn: SIZE
+
+	column Colour
+		dataType: string
+		lineageTag: 22064eba-7939-46d2-9033-55d5f8bca975
+		sourceColumn: COLOUR
+
+	column Total = "Total"
+		dataType: string
+		lineageTag: 6898a603-a4af-41b2-803a-118f7ea91b25
+		summarizeBy: none
+
+	hierarchy 'Item Hierarchy'
+		lineageTag: 91a14e74-05ef-4301-8880-d2ae59965e40
+
+		level Department
+			lineageTag: 4838af55-46c2-4bf1-a60f-556bd1581005
+			column: Department
+
+		level Class
+			lineageTag: ed90c2d3-6a70-4a07-9695-0d5d08868b0d
+			column: Class
+
+		level Subclass
+			lineageTag: d25d85b6-e896-4c42-afc7-22183fabd3fb
+			column: Subclass
+
+		level Item
+			lineageTag: 7917b97d-4771-4ce9-ab05-4a722eb2428d
+			column: Item
+
+	partition ITEM_ATTR = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Bootcamp_assignments\Powerbi\Powerbi_report2\item_attributes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ITEM_ID", Int64.Type}, {"ITEM_DESC", type text}, {"DEPARTMENT", type text}, {"CLASS", type text}, {"SUBCLASS", type text}, {"SIZE", type text}, {"COLOUR", type text}})
+				in
+				    Typed
+

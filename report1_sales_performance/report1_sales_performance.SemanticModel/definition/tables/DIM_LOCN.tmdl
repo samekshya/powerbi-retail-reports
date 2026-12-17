@@ -1,0 +1,111 @@
+table DIM_LOCN
+	lineageTag: af5e9234-0973-4f59-9e6c-b7d874ab4f4e
+
+	column LOCN_KY
+		dataType: double
+		lineageTag: 0b3ba09a-6f83-4b9d-9724-536fae74f284
+		summarizeBy: none
+		sourceColumn: LOCN_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCN_ID
+		dataType: double
+		lineageTag: 7c1c222e-9e6e-4523-b34d-c30f101d7725
+		summarizeBy: none
+		sourceColumn: LOCN_ID
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCN_NM
+		dataType: string
+		lineageTag: c7b06c75-1fb6-4188-beaf-1de7b7ac09c3
+		summarizeBy: none
+		sourceColumn: LOCN_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOCN_TYPE_CD
+		dataType: string
+		lineageTag: b7626326-ecbc-4c8b-ae1e-d1d06fc83ede
+		summarizeBy: none
+		sourceColumn: LOCN_TYPE_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRICT_KY
+		dataType: double
+		lineageTag: fe8b182e-326f-410f-aa2d-1e606a6ac086
+		summarizeBy: none
+		sourceColumn: DISTRICT_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURR_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8b036464-5fa9-47cb-a440-7394e965b7b3
+		summarizeBy: none
+		sourceColumn: CURR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column EFF_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6ffd48c9-a52d-448d-8f26-3144883a62ac
+		summarizeBy: none
+		sourceColumn: EFF_START_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EFF_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 55fd3132-17b9-4156-b7e1-cc8e69642d0f
+		summarizeBy: none
+		sourceColumn: EFF_END_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3114a97a-c01b-4601-b886-2fbdf19dc468
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3ed1432c-f527-45ac-8280-7122998da593
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_LOCN = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_LOCN_Table = RETAIL_DW_Schema{[Name="DIM_LOCN",Kind="Table"]}[Data]
+				in
+				    DIM_LOCN_Table
+
+	annotation PBI_ResultType = Table
+

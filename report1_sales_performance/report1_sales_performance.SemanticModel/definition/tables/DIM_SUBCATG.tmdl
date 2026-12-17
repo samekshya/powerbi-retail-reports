@@ -1,0 +1,72 @@
+table DIM_SUBCATG
+	lineageTag: d98fc6e8-88f9-4f35-8cf6-3c6d25137379
+
+	column SUBCATG_KY
+		dataType: double
+		lineageTag: a7fed86b-c441-4154-a00f-0c72bfd882f8
+		summarizeBy: none
+		sourceColumn: SUBCATG_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUBCATG_ID
+		dataType: double
+		lineageTag: f1b7f71d-bf49-46d5-8df7-ab6491c9d582
+		summarizeBy: count
+		sourceColumn: SUBCATG_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUBCATG_NM
+		dataType: string
+		lineageTag: 9548221e-95eb-42d7-8fad-a93a01b21c8d
+		summarizeBy: none
+		sourceColumn: SUBCATG_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATG_KY
+		dataType: double
+		lineageTag: c280866f-5444-4cf1-b746-5a7b08107548
+		summarizeBy: none
+		sourceColumn: CATG_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9b8bf57f-6c64-429e-98ba-3d9eb13628dc
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b7aa14b1-2a08-4a95-9aac-27aafb44eb13
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_SUBCATG = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_SUBCATG_Table = RETAIL_DW_Schema{[Name="DIM_SUBCATG",Kind="Table"]}[Data]
+				in
+				    DIM_SUBCATG_Table
+
+	annotation PBI_ResultType = Table
+

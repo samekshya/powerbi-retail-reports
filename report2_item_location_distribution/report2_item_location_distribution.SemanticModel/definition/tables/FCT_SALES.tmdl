@@ -1,0 +1,148 @@
+table FCT_SALES
+	lineageTag: ef508fd4-8344-4ac2-9a9c-b2541e58e4a4
+
+	column SLS_LINE_KY
+		dataType: double
+		lineageTag: 4b5da40d-d003-4446-9bcd-b604ef3d7849
+		summarizeBy: sum
+		sourceColumn: SLS_LINE_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TXN_ID
+		dataType: string
+		lineageTag: 69e87170-ec25-4bb4-b572-e177a3621e94
+		summarizeBy: none
+		sourceColumn: TXN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TXN_LINE_ID
+		dataType: double
+		lineageTag: acea41cc-97c9-450a-827a-1d705dd0dd5e
+		summarizeBy: count
+		sourceColumn: TXN_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ITEM_KY
+		dataType: double
+		lineageTag: d4ff852e-a3d2-410e-9b15-9c6d3c4b0272
+		summarizeBy: none
+		sourceColumn: ITEM_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LOCN_KY
+		dataType: double
+		lineageTag: c1be58d5-d3ea-4df6-ae6f-4839c4cf0bd6
+		summarizeBy: none
+		sourceColumn: LOCN_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_KY
+		dataType: double
+		lineageTag: 76d9af25-8527-448a-90d8-c6e398eb4f23
+		summarizeBy: none
+		sourceColumn: DAY_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_KY
+		dataType: double
+		lineageTag: f4f2bb85-d655-484d-bd36-536b4deec57b
+		summarizeBy: none
+		sourceColumn: CUSTOMER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLS_QTY
+		dataType: double
+		lineageTag: 7aad1fdb-3d9b-47dd-96d0-4faaf0a577d2
+		summarizeBy: sum
+		sourceColumn: SLS_QTY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UNIT_PRICE_AMT
+		dataType: double
+		lineageTag: 1ff57564-ca0c-4e22-92ee-f5e0c9ef4521
+		summarizeBy: sum
+		sourceColumn: UNIT_PRICE_AMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLS_AMT
+		dataType: double
+		lineageTag: 98eb75f3-3af1-4177-b5d2-3610c2b2caca
+		summarizeBy: sum
+		sourceColumn: SLS_AMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CURRENCY_CD
+		dataType: string
+		lineageTag: e39558ea-d512-4312-932c-308a7c6ddcfd
+		summarizeBy: none
+		sourceColumn: CURRENCY_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c65b4b5f-1d26-483c-98e1-b50b39e03e5f
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2951711c-0dc2-499c-b933-46ca3757b6d2
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL_CD
+		dataType: string
+		lineageTag: 6d897cea-c166-41b0-a693-e93501f0e88b
+		summarizeBy: none
+		sourceColumn: CHANNEL_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FCT_SALES = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    FCT_SALES_Table = RETAIL_DW_Schema{[Name="FCT_SALES",Kind="Table"]}[Data]
+				in
+				    FCT_SALES_Table
+
+	annotation PBI_ResultType = Table
+

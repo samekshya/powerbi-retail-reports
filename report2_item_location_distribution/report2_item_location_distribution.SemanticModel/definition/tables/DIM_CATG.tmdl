@@ -1,0 +1,62 @@
+table DIM_CATG
+	lineageTag: 578a571f-62aa-4ef6-adef-17d3d27a4b47
+
+	column CATG_KY
+		dataType: double
+		lineageTag: 5faa6b77-a781-4a64-91b5-288d62bdd41d
+		summarizeBy: none
+		sourceColumn: CATG_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CATG_ID
+		dataType: double
+		lineageTag: 60095916-98a7-46ca-b03e-4fc1780ec609
+		summarizeBy: count
+		sourceColumn: CATG_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CATG_NM
+		dataType: string
+		lineageTag: 26315f20-e2ca-46b3-be60-bf6c225fec4e
+		summarizeBy: none
+		sourceColumn: CATG_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 13f99aa0-e7a3-4441-8976-17e5816ee3ab
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b1f1702b-72f8-4fbc-90dd-305d4a4effa8
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CATG = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_CATG_Table = RETAIL_DW_Schema{[Name="DIM_CATG",Kind="Table"]}[Data]
+				in
+				    DIM_CATG_Table
+
+	annotation PBI_ResultType = Table
+

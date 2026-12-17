@@ -1,0 +1,43 @@
+table 'Prior Qtr Calendar'
+	lineageTag: 80eefb52-d7e7-4423-9522-350226745707
+
+	column Date
+		formatString: dd mmm yyyy
+		lineageTag: a4cb7ce3-364f-47ff-aaba-701c76fc75dc
+		isNameInferred
+		sourceColumn: [Date]
+
+	column 'Quarter Label'
+		lineageTag: 0a4ebcc4-d666-4dd0-be6c-b845ec65712e
+		isNameInferred
+		sourceColumn: [Quarter Label]
+		sortByColumn: 'Quarter Index'
+
+	column 'Quarter Index'
+		lineageTag: 2acf4604-f73f-4bef-af97-3e2e2893ef5e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter Index]
+
+	column 'Month Label'
+		lineageTag: a23484b9-8346-4c41-8461-59e3e714e273
+		isNameInferred
+		sourceColumn: [Month Label]
+		sortByColumn: 'Month Sort'
+
+	column 'Month Sort'
+		lineageTag: 5651ddab-6e48-4432-a3f6-5c07f2db2ae0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Sort]
+
+	partition 'Prior Qtr Calendar' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( DIM_DAY,
+				    "Date", DIM_DAY[FULL_DT],
+				    "Quarter Label", DIM_DAY[Quarter Label],
+				    "Quarter Index", DIM_DAY[Quarter Index],
+				    "Month Label", DIM_DAY[Month Label],
+				    "Month Sort", DIM_DAY[Month Sort] )
+

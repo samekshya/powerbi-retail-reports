@@ -1,0 +1,440 @@
+table _Measures
+	lineageTag: 5c9b2379-1598-4e20-b6b3-c6ecb6892402
+
+	measure 'Net Sales' = [Gross Sales] - [Discount]
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 1a54029b-e846-44ea-b271-03b70fad605f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Units = SUM ( FCT_SALES[SLS_QTY] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 905e4e1a-7927-423d-a75d-8ea8e9798005
+
+	measure 'Sales Lines' = COUNTROWS ( FCT_SALES )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 08c5def9-1408-4c32-97e0-d29a26bb8670
+
+	measure Transactioncount = DISTINCTCOUNT ( FCT_SALES[TXN_ID] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: fd1824b1-7009-4b91-8132-faa2f5abfb11
+
+	measure ASP = DIVIDE ( [Net Sales], [Units] )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		displayFolder: 2 Derived
+		lineageTag: ba9ed447-4184-42a7-a669-4c993c67c045
+
+	measure 'On Hand Qty' =
+			
+			VAR LastLoadedDate = MAXX ( ALL ( FCT_SALES ), RELATED ( DIM_DAY[FULL_DT] ) )
+			VAR SelectedDate = MIN ( MAX ( DIM_DAY[FULL_DT] ), LastLoadedDate )
+			RETURN
+			    IF (
+			        MIN ( DIM_DAY[FULL_DT] ) > LastLoadedDate,
+			        BLANK (),
+			        CALCULATE (
+			            SUM ( FCT_INVENTORY[ONHAND_QTY] ),
+			            FCT_INVENTORY[EFF_START_DT] <= SelectedDate,
+			            FCT_INVENTORY[EFF_END_DT] >= SelectedDate
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 1f17e0b3-71d1-41b4-979c-705e267ee058
+
+	measure 'Inventory Value' =
+			
+			VAR LastLoadedDate = MAXX ( ALL ( FCT_SALES ), RELATED ( DIM_DAY[FULL_DT] ) )
+			VAR SelectedDate = MIN ( MAX ( DIM_DAY[FULL_DT] ), LastLoadedDate )
+			RETURN
+			    IF (
+			        MIN ( DIM_DAY[FULL_DT] ) > LastLoadedDate,
+			        BLANK (),
+			        CALCULATE (
+			            SUM ( FCT_INVENTORY[INV_VALUE_AMT] ),
+			            FCT_INVENTORY[EFF_START_DT] <= SelectedDate,
+			            FCT_INVENTORY[EFF_END_DT] >= SelectedDate
+			        )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Base
+		lineageTag: aaf75346-6535-4310-9094-181536dcef20
+
+	measure 'Gross Sales' = SUMX ( FCT_SALES, FCT_SALES[SLS_QTY] * FCT_SALES[UNIT_PRICE_AMT] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 9f467020-78cb-41df-8553-573c915ffdf5
+
+	measure Discount = [Gross Sales] - SUM ( FCT_SALES[SLS_AMT] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: cb7f5315-e0a6-49a5-b2e3-e5d4da633032
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount %' = DIVIDE ( [Discount], [Gross Sales] )
+		formatString: 0.0%
+		displayFolder: 2 Derived
+		lineageTag: 70a41362-962a-4dde-96ba-097090a173f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Sales Date' = MAXX ( ALL ( FCT_SALES ), RELATED ( DIM_DAY[FULL_DT] ) )
+		formatString: dd mmm yyyy
+		displayFolder: 2 Derived
+		lineageTag: 657b394e-087e-4e7c-87c0-48a78358ff6d
+
+	measure 'Net Sales PY' =
+			
+			VAR LastSales = [Last Sales Date]
+			VAR PYDates =
+			    SELECTCOLUMNS (
+			        FILTER ( DIM_DAY, DIM_DAY[FULL_DT] <= LastSales ),
+			        "PYD", DIM_DAY[PY Date]
+			    )
+			RETURN
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( DIM_DAY ),
+			        TREATAS ( PYDates, DIM_DAY[FULL_DT] )
+			    )
+		formatString: #,0
+		displayFolder: 3 PY & YoY
+		lineageTag: b7894023-862c-48fe-9a58-18c2a4a9ac0f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ABV = DIVIDE ( [Net Sales], [Transactioncount] )
+		formatString: #,0.0
+		displayFolder: 2 Derived
+		lineageTag: 2a4af91b-1cdd-468e-afa0-11dc47fd5899
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure UPT = DIVIDE ( [Units], [Transactioncount] )
+		formatString: 0.00
+		displayFolder: 2 Derived
+		lineageTag: c27ea31e-5e57-4743-b1bc-0b8bd0265187
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Locations' =
+			
+			COUNTROWS ( FILTER ( VALUES ( DIM_LOCN[LOCN_ID] ), [Net Sales] <> 0 ) )
+		formatString: #,0
+		displayFolder: 2 Derived
+		lineageTag: c64696db-cf58-4f60-92e6-a5e8cd34915d
+
+	measure 'Sales per Location' = DIVIDE ( [Net Sales], [Active Locations] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Derived
+		lineageTag: 5971309b-07c1-4820-bcbf-cfb6a9a49318
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Contribution %' = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 2 Derived
+		lineageTag: 923b6d51-4b81-497e-ae94-6150a751d91f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units PY' =
+			
+			VAR LastSales = [Last Sales Date]
+			VAR PYDates = SELECTCOLUMNS ( FILTER ( DIM_DAY, DIM_DAY[FULL_DT] <= LastSales ), "PYD", DIM_DAY[PY Date] )
+			RETURN CALCULATE ( [Units], REMOVEFILTERS ( DIM_DAY ), TREATAS ( PYDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0
+		displayFolder: 3 PY & YoY
+		lineageTag: de2b2369-1585-4f94-a0ba-92330917900f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transactioncount PY' =
+			
+			VAR LastSales = [Last Sales Date]
+			VAR PYDates = SELECTCOLUMNS ( FILTER ( DIM_DAY, DIM_DAY[FULL_DT] <= LastSales ), "PYD", DIM_DAY[PY Date] )
+			RETURN CALCULATE ( [Transactioncount], REMOVEFILTERS ( DIM_DAY ), TREATAS ( PYDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0
+		displayFolder: 3 PY & YoY
+		lineageTag: c895767c-ea1e-4a81-8178-d75ec5e2261a
+
+	measure 'ABV PY' =
+			
+			VAR LastSales = [Last Sales Date]
+			VAR PYDates = SELECTCOLUMNS ( FILTER ( DIM_DAY, DIM_DAY[FULL_DT] <= LastSales ), "PYD", DIM_DAY[PY Date] )
+			RETURN CALCULATE ( [ABV], REMOVEFILTERS ( DIM_DAY ), TREATAS ( PYDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0.0
+		displayFolder: 3 PY & YoY
+		lineageTag: 108b2b4d-c972-4516-9bdf-71d0e6ccdaf8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'UPT PY' =
+			
+			VAR LastSales = [Last Sales Date]
+			VAR PYDates = SELECTCOLUMNS ( FILTER ( DIM_DAY, DIM_DAY[FULL_DT] <= LastSales ), "PYD", DIM_DAY[PY Date] )
+			RETURN CALCULATE ( [UPT], REMOVEFILTERS ( DIM_DAY ), TREATAS ( PYDates, DIM_DAY[FULL_DT] ) )
+		formatString: 0.00
+		displayFolder: 3 PY & YoY
+		lineageTag: 2d6e9b74-73ba-4ac1-a89c-7ee34821be98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount % PY' =
+			
+			VAR LastSales = [Last Sales Date]
+			VAR PYDates = SELECTCOLUMNS ( FILTER ( DIM_DAY, DIM_DAY[FULL_DT] <= LastSales ), "PYD", DIM_DAY[PY Date] )
+			RETURN CALCULATE ( [Discount %], REMOVEFILTERS ( DIM_DAY ), TREATAS ( PYDates, DIM_DAY[FULL_DT] ) )
+		formatString: 0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: 88429157-bc3d-4b62-9125-06e737d6c8d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units YoY' = [Units] - [Units PY]
+		formatString: #,0
+		displayFolder: 3 PY & YoY
+		lineageTag: bb5d10ab-3808-4be1-a6ee-699bae9a730a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units YoY %' = DIVIDE ( [Units YoY], [Units PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: 1dbf4848-69fa-4d29-af47-1a664c4c3d0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transactioncount YoY' = [Transactioncount] - [Transactioncount PY]
+		formatString: #,0
+		displayFolder: 3 PY & YoY
+		lineageTag: c31fb9f1-fa82-4634-88a3-9cbdc60cd457
+
+	measure 'ABV YoY' = [ABV] - [ABV PY]
+		formatString: #,0.0
+		displayFolder: 3 PY & YoY
+		lineageTag: e0017d3d-e5f5-4c30-a8df-d492e9561a91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ABV YoY %' = DIVIDE ( [ABV YoY], [ABV PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: 87411487-401b-428f-8a75-b065c1570335
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'UPT YoY' = [UPT] - [UPT PY]
+		formatString: 0.00
+		displayFolder: 3 PY & YoY
+		lineageTag: cc9305a7-4c6b-40ce-b535-ce8beacb778f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'UPT YoY %' = DIVIDE ( [UPT YoY], [UPT PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: bd99a789-6498-470f-a5ff-d08e0863dc59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount % YoY pts' = [Discount %] - [Discount % PY]
+		formatString: 0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: df4a8770-ac19-4bf8-be92-ff5312870c03
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales YoY' = [Net Sales] - [Net Sales PY]
+		formatString: #,0
+		displayFolder: 3 PY & YoY
+		lineageTag: 26706327-5b0c-4397-9f97-1a9244629d80
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales YoY %' = DIVIDE ( [Net Sales YoY], [Net Sales PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: 13c3537c-eda4-40eb-8f07-7142ab4dbd40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transactioncount YoY %' = DIVIDE ( [Transactioncount YoY], [Transactioncount PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 PY & YoY
+		lineageTag: 826f9fee-0c56-47da-bf9a-f4a911c3849d
+
+	measure 'Net Sales YoY Label' = VAR v = [Net Sales YoY %] RETURN IF ( ISBLANK ( v ), "No PY data", IF ( ABS ( v ) < 0.0005, "● 0.0% YoY", IF ( v >= 0, "▲ +", "▼ " ) & FORMAT ( v, "0.0%" ) & " YoY" ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 94b8dbbb-69d8-4946-8cf6-7d8eef87645f
+
+	measure 'Net Sales YoY Colour' = VAR v = [Net Sales YoY %] RETURN IF ( ISBLANK ( v ), "#808080", IF ( ABS ( v ) < 0.0005, "#808080", IF ( v >= 0, "#1E8E3E", "#D93025" ) ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 32ac2f55-f1b3-4435-b96e-68c7b85f181d
+
+	measure 'Units YoY Label' = VAR v = [Units YoY %] RETURN IF ( ISBLANK ( v ), "No PY data", IF ( ABS ( v ) < 0.0005, "● 0.0% YoY", IF ( v >= 0, "▲ +", "▼ " ) & FORMAT ( v, "0.0%" ) & " YoY" ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 3d6554c5-de4e-4ae8-86e7-c13c6195d21e
+
+	measure 'Units YoY Colour' = VAR v = [Units YoY %] RETURN IF ( ISBLANK ( v ), "#808080", IF ( ABS ( v ) < 0.0005, "#808080", IF ( v >= 0, "#1E8E3E", "#D93025" ) ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 092c3440-e809-4d10-9644-df5cb77fb49e
+
+	measure 'Transactioncount YoY Label' = VAR v = [Transactioncount YoY %] RETURN IF ( ISBLANK ( v ), "No PY data", IF ( ABS ( v ) < 0.0005, "● 0.0% YoY", IF ( v >= 0, "▲ +", "▼ " ) & FORMAT ( v, "0.0%" ) & " YoY" ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 1ee55009-30bc-4a6b-b222-b7ae2b8fb077
+
+	measure 'Transactioncount YoY Colour' = VAR v = [Transactioncount YoY %] RETURN IF ( ISBLANK ( v ), "#808080", IF ( ABS ( v ) < 0.0005, "#808080", IF ( v >= 0, "#1E8E3E", "#D93025" ) ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: effe2d3b-f285-478c-a9b0-b36d4e48ea33
+
+	measure 'ABV YoY Label' = VAR v = [ABV YoY %] RETURN IF ( ISBLANK ( v ), "No PY data", IF ( ABS ( v ) < 0.0005, "● 0.0% YoY", IF ( v >= 0, "▲ +", "▼ " ) & FORMAT ( v, "0.0%" ) & " YoY" ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 2175c703-3ba5-4c3c-bd7a-d255b3cfc4f0
+
+	measure 'ABV YoY Colour' = VAR v = [ABV YoY %] RETURN IF ( ISBLANK ( v ), "#808080", IF ( ABS ( v ) < 0.0005, "#808080", IF ( v >= 0, "#1E8E3E", "#D93025" ) ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: 29554d17-bb6f-4368-871b-2b3323791f33
+
+	measure 'Discount % YoY Label' = VAR v = [Discount % YoY pts] RETURN IF ( ISBLANK ( [Discount % PY] ), "No PY data", IF ( ABS ( v ) < 0.0005, "● 0.0 pts YoY", IF ( v >= 0, "▲ +", "▼ " ) & FORMAT ( v * 100, "0.0" ) & " pts YoY" ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: e4542249-f3a5-4b85-9e53-13380d702c9b
+
+	measure 'Discount % YoY Colour' = VAR v = [Discount % YoY pts] RETURN IF ( ISBLANK ( [Discount % PY] ), "#808080", IF ( ABS ( v ) < 0.0005, "#808080", IF ( v > 0, "#D93025", "#1E8E3E" ) ) )
+		displayFolder: 4 Labels & Colours
+		lineageTag: ca650ca2-d58e-499c-8d0a-7df260c9844e
+
+	measure 'Selected Quarter Text' =
+			"Quarter to date  |  Selected quarter: " & SELECTEDVALUE ( DIM_DAY[Quarter Label], "multiple" ) & "  |  " &
+			FORMAT ( MIN ( DIM_DAY[Quarter Start] ), "dd mmm yyyy" ) & " – " & FORMAT ( MAX ( DIM_DAY[Quarter End] ), "dd mmm yyyy" )
+		displayFolder: 4 Labels & Colours
+		lineageTag: fe8e0975-eeaf-4b32-b996-a41d62fae4df
+
+	measure 'PQ2 Net Sales' =
+			VAR SelQ = SELECTEDVALUE ( DIM_DAY[Quarter Index] )
+			VAR RowDates = CALCULATETABLE ( VALUES ( 'Prior Qtr Calendar'[Date] ),
+			    'Prior Qtr Calendar'[Quarter Index] >= SelQ - 2,
+			    'Prior Qtr Calendar'[Quarter Index] <= SelQ - 1 )
+			RETURN CALCULATE ( [Net Sales], REMOVEFILTERS ( DIM_DAY ), TREATAS ( RowDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0
+		displayFolder: 5 Prior Qtrs
+		lineageTag: 46ce43b4-caaa-438b-ae77-159bdeb4c6f6
+
+	measure 'PQ2 Net Sales PY' =
+			VAR SelQ = SELECTEDVALUE ( DIM_DAY[Quarter Index] )
+			VAR RowDates = CALCULATETABLE ( VALUES ( 'Prior Qtr Calendar'[Date] ),
+			    'Prior Qtr Calendar'[Quarter Index] >= SelQ - 2,
+			    'Prior Qtr Calendar'[Quarter Index] <= SelQ - 1 )
+			RETURN CALCULATE ( [Net Sales PY], REMOVEFILTERS ( DIM_DAY ), TREATAS ( RowDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0
+		displayFolder: 5 Prior Qtrs
+		lineageTag: 7bfb9f15-b022-429e-b320-47779347f48f
+
+	measure 'PQ2 Units' =
+			VAR SelQ = SELECTEDVALUE ( DIM_DAY[Quarter Index] )
+			VAR RowDates = CALCULATETABLE ( VALUES ( 'Prior Qtr Calendar'[Date] ),
+			    'Prior Qtr Calendar'[Quarter Index] >= SelQ - 2,
+			    'Prior Qtr Calendar'[Quarter Index] <= SelQ - 1 )
+			RETURN CALCULATE ( [Units], REMOVEFILTERS ( DIM_DAY ), TREATAS ( RowDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0
+		displayFolder: 5 Prior Qtrs
+		lineageTag: ebcedb3c-a22f-4ac3-b0c3-3566c5cbb9c4
+
+	measure 'PQ2 Transactioncount' =
+			VAR SelQ = SELECTEDVALUE ( DIM_DAY[Quarter Index] )
+			VAR RowDates = CALCULATETABLE ( VALUES ( 'Prior Qtr Calendar'[Date] ),
+			    'Prior Qtr Calendar'[Quarter Index] >= SelQ - 2,
+			    'Prior Qtr Calendar'[Quarter Index] <= SelQ - 1 )
+			RETURN CALCULATE ( [Transactioncount], REMOVEFILTERS ( DIM_DAY ), TREATAS ( RowDates, DIM_DAY[FULL_DT] ) )
+		formatString: #,0
+		displayFolder: 5 Prior Qtrs
+		lineageTag: c3d34a14-a665-47e3-89eb-69348cd81164
+
+	measure 'PQ2 YoY' = [PQ2 Net Sales] - [PQ2 Net Sales PY]
+		formatString: #,0
+		displayFolder: 5 Prior Qtrs
+		lineageTag: b4cbcd91-7426-4edc-b332-6c25f52dd9f9
+
+	measure 'PQ2 YoY %' = DIVIDE ( [PQ2 YoY], [PQ2 Net Sales PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Prior Qtrs
+		lineageTag: 72514e40-7b69-4ef7-89b0-7179a361a26c
+
+	measure 'Net Sales RT' =
+			VAR CurDate = MAX ( DIM_DAY[FULL_DT] )
+			VAR QStart = MIN ( DIM_DAY[Quarter Start] )
+			RETURN IF ( CurDate > [Last Sales Date], BLANK (),
+			    CALCULATE ( [Net Sales], REMOVEFILTERS ( DIM_DAY ), DIM_DAY[FULL_DT] >= QStart && DIM_DAY[FULL_DT] <= CurDate ) )
+		formatString: #,0
+		displayFolder: 6 Running Total
+		lineageTag: 437045d0-280f-46d1-9644-d6c2dc93a14b
+
+	measure 'Net Sales PY RT' =
+			VAR CurDate = MAX ( DIM_DAY[FULL_DT] )
+			VAR QStart = MIN ( DIM_DAY[Quarter Start] )
+			RETURN IF ( CurDate > [Last Sales Date], BLANK (),
+			    CALCULATE ( [Net Sales PY], REMOVEFILTERS ( DIM_DAY ), DIM_DAY[FULL_DT] >= QStart && DIM_DAY[FULL_DT] <= CurDate ) )
+		formatString: #,0
+		displayFolder: 6 Running Total
+		lineageTag: 3a52db9d-2ef5-445e-86fc-2c8d42f2f594
+
+	measure 'Net Sales YoY RT' = [Net Sales RT] - [Net Sales PY RT]
+		formatString: #,0
+		displayFolder: 6 Running Total
+		lineageTag: 0f5c2d34-d896-48fb-aa45-7c650d64d13b
+
+	measure 'Net Sales YoY % RT' = DIVIDE ( [Net Sales YoY RT], [Net Sales PY RT] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Running Total
+		lineageTag: d88a4cb1-a200-46b2-9d22-c4517c21afe2
+
+	measure 'Units RT' =
+			VAR CurDate = MAX ( DIM_DAY[FULL_DT] )
+			VAR QStart = MIN ( DIM_DAY[Quarter Start] )
+			RETURN IF ( CurDate > [Last Sales Date], BLANK (),
+			    CALCULATE ( [Units], REMOVEFILTERS ( DIM_DAY ), DIM_DAY[FULL_DT] >= QStart && DIM_DAY[FULL_DT] <= CurDate ) )
+		formatString: #,0
+		displayFolder: 6 Running Total
+		lineageTag: b9e1239c-9241-46fa-a156-17ea93ececb5
+
+	measure 'Units PY RT' =
+			VAR CurDate = MAX ( DIM_DAY[FULL_DT] )
+			VAR QStart = MIN ( DIM_DAY[Quarter Start] )
+			RETURN IF ( CurDate > [Last Sales Date], BLANK (),
+			    CALCULATE ( [Units PY], REMOVEFILTERS ( DIM_DAY ), DIM_DAY[FULL_DT] >= QStart && DIM_DAY[FULL_DT] <= CurDate ) )
+		formatString: #,0
+		displayFolder: 6 Running Total
+		lineageTag: a3412716-c92b-436c-a0a4-81ffe86a0890
+
+	measure 'Units YoY RT' = [Units RT] - [Units PY RT]
+		formatString: #,0
+		displayFolder: 6 Running Total
+		lineageTag: 0933a49b-08f1-4339-ab11-33e7532281a7
+
+	measure 'Units YoY % RT' = DIVIDE ( [Units YoY RT], [Units PY RT] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Running Total
+		lineageTag: 63f240ef-0de3-4027-ae03-53d0bca8a629
+
+	measure 'Today Day of Quarter' = INT ( [Last Sales Date] - MIN ( DIM_DAY[Quarter Start] ) ) + 1
+		formatString: 0
+		displayFolder: 6 Running Total
+		lineageTag: 98b6a3d0-fc15-4bae-b264-78e6c5fd3ddf
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

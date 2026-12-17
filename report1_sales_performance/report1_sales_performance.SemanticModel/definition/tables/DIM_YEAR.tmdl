@@ -1,0 +1,76 @@
+table DIM_YEAR
+	lineageTag: 7601266e-5ddf-48f2-9ccd-aac884361767
+
+	column YEAR_KY
+		dataType: double
+		lineageTag: 84e58acf-ca39-4265-9435-b528dcff3830
+		summarizeBy: none
+		sourceColumn: YEAR_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_ID
+		dataType: double
+		lineageTag: 2b1d7fb9-dd02-480d-abd8-067f8d332fdb
+		summarizeBy: count
+		sourceColumn: YEAR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column YEAR_START_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79aecd31-7983-4d2b-bebc-1979569242f0
+		summarizeBy: none
+		sourceColumn: YEAR_START_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YEAR_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f76ecd04-6ed6-4de2-834a-863da5d9f500
+		summarizeBy: none
+		sourceColumn: YEAR_END_DT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c1490264-d3b0-4105-901d-9caa92313196
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7159e4dd-6c03-4bdf-9315-6f47531aee46
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_YEAR = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_YEAR_Table = RETAIL_DW_Schema{[Name="DIM_YEAR",Kind="Table"]}[Data]
+				in
+				    DIM_YEAR_Table
+
+	annotation PBI_ResultType = Table
+

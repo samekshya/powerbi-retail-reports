@@ -1,0 +1,71 @@
+table DIM_CUSTOMER
+	lineageTag: 2d31d763-dae9-4c2b-81cb-5e0eeec78bbb
+
+	column CUSTOMER_KY
+		dataType: double
+		lineageTag: 5ace9832-9461-4f39-882d-2ae33afd5630
+		summarizeBy: none
+		sourceColumn: CUSTOMER_KY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_ID
+		dataType: double
+		lineageTag: 82a8170d-0af2-419e-acb2-b5ea928a3257
+		summarizeBy: count
+		sourceColumn: CUSTOMER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CUSTOMER_NM
+		dataType: string
+		lineageTag: 9d29e80d-540d-4b7d-9ad1-8b2a230e183b
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOYALTY_FLG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e504c6d4-bbd4-4bfa-8458-6ddb68cfe99f
+		summarizeBy: none
+		sourceColumn: LOYALTY_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSERT_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f960843-8012-42ec-baaf-8ab0fda25906
+		summarizeBy: none
+		sourceColumn: INSERT_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPDATE_TS
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c46a044-8dd2-45c4-bfdd-16f0bcf38867
+		summarizeBy: none
+		sourceColumn: UPDATE_TS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CUSTOMER = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("lhensjd-mf71023.snowflakecomputing.com","SNOWFLAKE_LEARNING_WH",[Implementation="2.0"]),
+				    SNOWFLAKE_LEARNING_DB_Database = Source{[Name="SNOWFLAKE_LEARNING_DB",Kind="Database"]}[Data],
+				    RETAIL_DW_Schema = SNOWFLAKE_LEARNING_DB_Database{[Name="RETAIL_DW",Kind="Schema"]}[Data],
+				    DIM_CUSTOMER_Table = RETAIL_DW_Schema{[Name="DIM_CUSTOMER",Kind="Table"]}[Data]
+				in
+				    DIM_CUSTOMER_Table
+
+	annotation PBI_ResultType = Table
+

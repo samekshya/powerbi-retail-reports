@@ -1,0 +1,60 @@
+relationship AutoDetected_d51cfac5-c184-445d-a26c-c5af56a21c86
+	fromColumn: FCT_SALES.ITEM_KY
+	toColumn: DIM_ITEM.ITEM_KY
+
+relationship AutoDetected_41cd9827-be4b-4f2b-aebd-91d8951cc50e
+	fromColumn: FCT_INVENTORY.ITEM_KY
+	toColumn: DIM_ITEM.ITEM_KY
+
+relationship AutoDetected_4fd79014-500c-45d5-90db-5a40c8c69312
+	fromColumn: FCT_SALES.LOCN_KY
+	toColumn: DIM_LOCN.LOCN_KY
+
+relationship AutoDetected_bf664c21-84e4-465f-ac60-0e15ae27332e
+	fromColumn: FCT_INVENTORY.LOCN_KY
+	toColumn: DIM_LOCN.LOCN_KY
+
+relationship AutoDetected_4f3f2c5b-eb31-4089-8b06-29ab94ed22eb
+	fromColumn: FCT_SALES.DAY_KY
+	toColumn: DIM_DAY.DAY_KY
+
+relationship AutoDetected_e037a303-8650-4e8f-a643-8ff0b7fde566
+	fromColumn: FCT_SALES.CUSTOMER_KY
+	toColumn: DIM_CUSTOMER.CUSTOMER_KY
+
+relationship AutoDetected_2cb82241-c855-42ce-a72a-eb6d5dacf57b
+	fromColumn: DIM_MONTH.YEAR_KY
+	toColumn: DIM_YEAR.YEAR_KY
+
+relationship AutoDetected_56d36b8e-33b5-4397-8108-8a165a166df1
+	fromColumn: DIM_DAY.WEEK_KY
+	toColumn: DIM_WEEK.WEEK_KY
+
+relationship AutoDetected_993bfcbb-8c9a-4203-b43d-abbadde3787a
+	fromColumn: DIM_ITEM.SUBCATG_KY
+	toColumn: DIM_SUBCATG.SUBCATG_KY
+
+relationship AutoDetected_23961b10-47f4-4934-9a3b-0ae6f34d0f63
+	fromColumn: DIM_SUBCATG.CATG_KY
+	toColumn: DIM_CATG.CATG_KY
+
+relationship AutoDetected_5fbfc689-23c0-480b-92b9-6a907d923b01
+	fromColumn: DIM_DISTRICT.REGN_KY
+	toColumn: DIM_REGN.REGN_KY
+
+relationship AutoDetected_d74cb28a-8851-40be-88b5-3787b47ccd28
+	fromColumn: DIM_REGN.AREA_KY
+	toColumn: DIM_AREA.AREA_KY
+
+relationship AutoDetected_136d7019-8688-4d1b-bd06-3216e8938003
+	fromColumn: DIM_DAY.MONTH_KY
+	toColumn: DIM_MONTH.MONTH_KY
+
+relationship AutoDetected_6d94101e-eafa-49d2-a6f0-4aa359b9d958
+	fromColumn: DIM_LOCN.DISTRICT_KY
+	toColumn: DIM_DISTRICT.DISTRICT_KY
+
+relationship DIM_ITEM_ITEM_ID_ITEM_ATTR_ITEM_ID
+	fromColumn: DIM_ITEM.ITEM_ID
+	toColumn: ITEM_ATTR.ITEM_ID
+

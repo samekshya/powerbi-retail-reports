@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FCT_SALES","FCT_INVENTORY","DIM_YEAR","DIM_WEEK","DIM_SUBCATG","DIM_REGN","DIM_MONTH","DIM_LOCN","DIM_DISTRICT","DIM_DAY","DIM_ITEM","DIM_CUSTOMER","DIM_CATG","DIM_AREA","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table FCT_SALES
+ref table FCT_INVENTORY
+ref table DIM_YEAR
+ref table DIM_WEEK
+ref table DIM_SUBCATG
+ref table DIM_REGN
+ref table DIM_MONTH
+ref table DIM_LOCN
+ref table DIM_DISTRICT
+ref table DIM_DAY
+ref table DIM_ITEM
+ref table DIM_CUSTOMER
+ref table DIM_CATG
+ref table DIM_AREA
+ref table _Measures
+ref table 'Prior Qtr Calendar'
+
+ref cultureInfo en-US
+

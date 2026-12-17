@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "displayName": "View selector",
+      "name": "5349bd78dba474483e5b",
+      "children": [
+        "9d9ed1ae8f13f952b886",
+        "13bc2931b501ec4cccd8"
+      ]
+    }
+  ]
+}
